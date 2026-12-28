@@ -24,6 +24,8 @@
 #define AUTH_ERR_DROITS              8  /* seul un gerant connecte cree des comptes */
 #define AUTH_ERR_IDENTIFIANTS        9  /* identifiant ou mot de passe incorrect */
 #define AUTH_ERR_MEMOIRE            10
+#define AUTH_ERR_IDENTIFIANT_FORMAT 11  /* ne respecte pas le format GER-... / VEN-... */
+#define AUTH_ERR_RECUPERATION       12  /* identifiant ou code de recuperation incorrect */
 
 /* Longueurs du mot de passe (le '\0' final est compris dans la taille) */
 #define MDP_LONGUEUR_MIN             4
@@ -39,11 +41,16 @@ int verifierIdentifiant(const Donnees *donnees, const char *identifiant);
  *  - Au premier lancement (aucun compte), la creation est libre mais le
  *    compte doit etre gerant. Ensuite, seul un gerant connecte peut creer
  *    un compte.
+ *  - L'identifiant doit respecter le format du role (voir identifiants.h).
+ *  - codeRecuperation : tableau d'au moins TAILLE_CODE_RECUPERATION
+ *    caracteres, rempli avec le code de recuperation du nouveau compte.
+ *    Ce code n'est conserve que sous forme d'empreinte : c'est la SEULE
+ *    occasion de le communiquer a l'utilisateur.
  * Retourne AUTH_OK ou un code AUTH_ERR_...
  */
 int creerUtilisateur(Donnees *donnees, const Utilisateur *createur,
                      const char *identifiant, const char *motDePasse,
-                     Role role);
+                     Role role, char *codeRecuperation);
 
 /*
  * Connexion : si l'identifiant et le mot de passe sont corrects, copie
@@ -53,6 +60,26 @@ int creerUtilisateur(Donnees *donnees, const Utilisateur *createur,
  */
 int connexion(const Donnees *donnees, const char *identifiant,
               const char *motDePasse, Utilisateur *utilisateurConnecte);
+
+/*
+ * Mot de passe oublie, etape 1 : verifie que le code de recuperation
+ * correspond bien a l'identifiant (compte actif).
+ * Retourne AUTH_OK ou AUTH_ERR_RECUPERATION (meme code si l'identifiant
+ * n'existe pas ou si le code est faux).
+ */
+int verifierCodeRecuperation(const Donnees *donnees, const char *identifiant,
+                             const char *codeRecuperation);
+
+/*
+ * Mot de passe oublie, etape 2 : apres verification du code, enregistre le
+ * nouveau mot de passe. Le code utilise est alors remplace par un NOUVEAU
+ * code, ecrit dans nouveauCode (TAILLE_CODE_RECUPERATION caracteres) et a
+ * communiquer a l'utilisateur. Si le nouveau mot de passe est refuse,
+ * rien n'est modifie et le code reste valable.
+ */
+int reinitialiserMotDePasse(Donnees *donnees, const char *identifiant,
+                            const char *codeRecuperation,
+                            const char *nouveauMotDePasse, char *nouveauCode);
 
 /* Deconnexion : remet l'utilisateur connecte a zero. */
 void deconnexion(Utilisateur *utilisateurConnecte);

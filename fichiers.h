@@ -24,7 +24,7 @@
 #define FICHIERS_ERR_MEMOIRE     5
 
 /* Version du format des fichiers : a changer si types.h change. */
-#define FORMAT_VERSION 1
+#define FORMAT_VERSION 2
 
 /*
  * Charge toutes les donnees depuis les fichiers.

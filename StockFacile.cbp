@@ -31,9 +31,12 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="StockFacile.cbp" />
+		<Unit filename="StockFacile.layout" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="types.h" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

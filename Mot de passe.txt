@@ -1,0 +1,9 @@
+Compte Gérant 
+Identifiant : GER-4422
+Mot de passe : 1234
+Code de recuperation : Z88Z-SWTG
+
+Compte Vendeur
+Identifiant : VEN-3518
+Mot de passe : user01
+Code de recuperation : FFBG-889Y

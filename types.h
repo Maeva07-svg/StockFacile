@@ -1,14 +1,14 @@
 /*
  * types.h - Types de donn√©es de StockFacile
  *
- * Toutes les structures manipul√©es par l'application.
- * Chaque structure correspond √† un fichier binaire (.dat).
+ * Toutes les structures manipulÈes par l'application.
+ * Chaque structure correspond ‡† un fichier.
  *
  * Conventions :
  *  - Les montants sont des entiers en FCFA (type Montant).
- *  - Les quantit√©s de stock sont toujours compt√©es en UNIT√âS.
- *  - Pas de suppression physique : on d√©sactive (champ "actif").
- *    Donc l'identifiant d'un √©l√©ment = sa position dans le tableau + 1.
+ *  - Les quantitÈs de stock sont toujours comptÈes en unitÈs.
+ *  - Pas de suppression physique : on dÈsactive (champ "actif").
+ *    Donc l'identifiant d'un ÈlÈment = sa position dans le tableau + 1.
  */
 
 #ifndef TYPES_H
@@ -24,7 +24,7 @@
 #define TAILLE_FOURNISSEUR  50
 #define TAILLE_TELEPHONE    20
 #define TAILLE_IDENTIFIANT  20
-#define TAILLE_REFERENCE    30   /* r√©f√©rence d'une transaction Mobile Money */
+#define TAILLE_REFERENCE    30   /* rÈfÈrence d'une transaction Mobile Money */
 #define TAILLE_MOTIF        60
 #define MAX_LIGNES_PANIER   50
 
@@ -32,9 +32,9 @@
 /* Types de base                                                       */
 /* ------------------------------------------------------------------ */
 typedef long   Montant;     /* FCFA, entier positif (max environ 2 milliards) */
-typedef time_t DateHeure;   /* date + heure d'un √©v√©nement (ventes, mouvements...) */
+typedef time_t DateHeure;   /* date + heure d'un ÈvÈnement (ventes, mouvements...) */
 
-/* Date simple, utilis√©e pour la p√©remption. annee == 0 : aucune date. */
+/* Date simple, utilisÈe pour la pÈremption. annee == 0 : aucune date. */
 typedef struct {
     int jour;
     int mois;
@@ -42,7 +42,7 @@ typedef struct {
 } Date;
 
 /* ------------------------------------------------------------------ */
-/* √ânum√©rations                                                        */
+/* √ânumÈrations                                                        */
 /* ------------------------------------------------------------------ */
 typedef enum {
     ROLE_GERANT,
@@ -50,7 +50,7 @@ typedef enum {
 } Role;
 
 typedef enum {
-    LIGNE_DETAIL,           /* vendu √† l'unit√© */
+    LIGNE_DETAIL,           /* vendu ‡† l'unitÈ */
     LIGNE_GROS              /* vendu par lot (carton, paquet...) */
 } TypeLigne;
 
@@ -87,8 +87,8 @@ typedef enum {
 typedef struct {
     int     id;
     char    nom[TAILLE_NOM];
-    char    categorie[TAILLE_CATEGORIE];
     char    fournisseur[TAILLE_FOURNISSEUR];
+    char    categorie[TAILLE_CATEGORIE];
     Montant prixAchat;          /* par unit√© */
     Montant prixDetail;         /* par unit√© */
     Montant prixGros;           /* par lot complet */
@@ -116,6 +116,7 @@ typedef struct {
     unsigned long hashMotDePasse;   /* jamais le mot de passe en clair */
     Role          role;
     int           actif;
+    unsigned long hashCodeRecuperation;  /* code de recuperation (mot de passe oublie) */
 } Utilisateur;
 
 /* lignes.dat : une ligne = un produit dans une vente */

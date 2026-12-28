@@ -1,20 +1,78 @@
 # depslib dependency file v1.0
-1797769222 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.c
+1798482114 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.c
 	<stdlib.h>
 	<string.h>
 	"authentification.h"
 	"hachage.h"
+	"identifiants.h"
 
-1797769222 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.h
+1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.h
 	"types.h"
 
-1797104590 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\types.h
+1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\types.h
 	<time.h>
 
-1797769222 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\hachage.h
+1798486507 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\hachage.h
 
-1797769222 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\hachage.c
+1798486511 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\hachage.c
 	<stddef.h>
 	<stdint.h>
 	"hachage.h"
+
+1798486675 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\console.c
+	<stdio.h>
+	<string.h>
+	<errno.h>
+	<limits.h>
+	<stdlib.h>
+	"console.h"
+	<conio.h>
+	<termios.h>
+	<unistd.h>
+
+1798486645 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\console.h
+
+1798486961 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\fichiers.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<errno.h>
+	"fichiers.h"
+	<windows.h>
+	<direct.h>
+	<unistd.h>
+	<sys/stat.h>
+	<sys/types.h>
+
+1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\fichiers.h
+	"types.h"
+
+1798486289 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\main.c
+	<stdio.h>
+	"types.h"
+	"interface.h"
+	"fichiers.h"
+	"console.h"
+
+1798482114 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\identifiants.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<time.h>
+	"identifiants.h"
+
+1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\identifiants.h
+	"types.h"
+
+1798482114 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\interface.c
+	<stdio.h>
+	<string.h>
+	"interface.h"
+	"authentification.h"
+	"identifiants.h"
+	"console.h"
+	"fichiers.h"
+
+1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\interface.h
+	"types.h"
 
