@@ -5,5 +5,5 @@ Code de recuperation : Z88Z-SWTG
 
 Compte Vendeur
 Identifiant : VEN-3518
-Mot de passe : user01
+Mot de passe : user12
 Code de recuperation : FFBG-889Y

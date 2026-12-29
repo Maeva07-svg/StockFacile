@@ -33,10 +33,37 @@
 		</Compiler>
 		<Unit filename="StockFacile.cbp" />
 		<Unit filename="StockFacile.layout" />
+		<Unit filename="authentification.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="authentification.h" />
+		<Unit filename="console.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="console.h" />
+		<Unit filename="fichiers.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="fichiers.h" />
+		<Unit filename="hachage.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="hachage.h" />
+		<Unit filename="identifiants.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="identifiants.h" />
+		<Unit filename="interface.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="interface.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="types.h" />
+		<Unit filename="produits.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="produits.h" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

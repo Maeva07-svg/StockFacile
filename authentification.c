@@ -196,6 +196,40 @@ int connexion(const Donnees *donnees, const char *identifiant,
     return AUTH_ERR_IDENTIFIANTS;
 }
 
+/* Mot de passe de l'utilisateur connecte */
+int verifierMotDePasse(const Donnees *donnees, const Utilisateur *utilisateur,
+                       const char *motDePasse)
+{
+    const Utilisateur *u = trouverCompteActif(donnees, utilisateur->identifiant);
+
+    if (u == NULL ||
+        u->hashMotDePasse != hacherMotDePasse(u->identifiant, motDePasse))
+        return AUTH_ERR_MDP_ACTUEL;
+    return AUTH_OK;
+}
+
+int changerMotDePasse(Donnees *donnees, const Utilisateur *utilisateur,
+                      const char *ancienMotDePasse, const char *nouveauMotDePasse)
+{
+    Utilisateur *u;
+    size_t longueur;
+
+    if (verifierMotDePasse(donnees, utilisateur, ancienMotDePasse) != AUTH_OK)
+        return AUTH_ERR_MDP_ACTUEL;
+
+    longueur = strlen(nouveauMotDePasse);
+    if (longueur < MDP_LONGUEUR_MIN)
+        return AUTH_ERR_MDP_TROP_COURT;
+    if (longueur >= TAILLE_MOT_DE_PASSE)
+        return AUTH_ERR_MDP_TROP_LONG;
+    if (strcmp(ancienMotDePasse, nouveauMotDePasse) == 0)
+        return AUTH_ERR_MDP_IDENTIQUE;
+
+    u = trouverCompteActif(donnees, utilisateur->identifiant);
+    u->hashMotDePasse = hacherMotDePasse(u->identifiant, nouveauMotDePasse);
+    return AUTH_OK;
+}
+
 /* Deconnexion */
 void deconnexion(Utilisateur *utilisateurConnecte)
 {
@@ -249,6 +283,10 @@ const char *messageErreurAuth(int code)
             return "L'identifiant ne respecte pas le format demande.";
         case AUTH_ERR_RECUPERATION:
             return "Identifiant ou code de recuperation incorrect.";
+        case AUTH_ERR_MDP_ACTUEL:
+            return "Le mot de passe actuel est incorrect.";
+        case AUTH_ERR_MDP_IDENTIQUE:
+            return "Le nouveau mot de passe doit etre different de l'ancien.";
         default:
             return "Erreur inconnue.";
     }

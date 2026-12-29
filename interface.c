@@ -5,6 +5,7 @@
 #include "identifiants.h"
 #include "console.h"
 #include "fichiers.h"
+#include "produits.h"
 
 #define NB_ESSAIS_MAX 3
 
@@ -322,21 +323,92 @@ static void afficherComptes(const Donnees *donnees)
     attendreEntree(NULL);
 }
 
-static void menuGerant(Donnees *donnees, Utilisateur *connecte)
+/* Module pas encore realise : on previent simplement l'utilisateur */
+static void moduleBientot(const char *titre)
+{
+    afficherTitre(titre);
+    printf("Ce module sera disponible prochainement.\n");
+    attendreEntree(NULL);
+}
+
+/* Lit le choix d'un menu ; retourne -1 si la saisie n'est pas un entier */
+static int lireChoixMenu(void)
+{
+    int choix;
+
+    if (saisirEntier("Votre choix : ", &choix) != 1)
+        return -1;
+    return choix;
+}
+
+/* ------------------------------------------------------------------ */
+/* Espace gerant : sous-menu Produits                                  */
+/* ------------------------------------------------------------------ */
+static void menuProduits(Donnees *donnees)
+{
+    int choix, modifie;
+
+    do
+    {
+        afficherTitre("GESTION DES PRODUITS");
+        printf("  1. Ajouter un produit\n");
+        printf("  2. Modifier un produit\n");
+        printf("  3. Desactiver un produit\n");
+        printf("  4. Rechercher un produit\n");
+        printf("  5. Afficher les produits actifs\n");
+        printf("  0. Retour\n\n");
+
+        choix = lireChoixMenu();
+        modifie = 0;
+
+        if (choix >= 1 && choix <= 5)
+            effacerEcran();
+
+        switch (choix)
+        {
+            case 1:
+                modifie = produitsAjouter(donnees);
+                break;
+            case 2:
+                modifie = produitsModifier(donnees);
+                break;
+            case 3:
+                modifie = produitsDesactiver(donnees);
+                break;
+            case 4:
+                produitsRechercher(donnees, 1);
+                break;
+            case 5:
+                produitsAfficherListe(donnees, 1);
+                break;
+            case 0:
+                break;
+            default:
+                printf("Choix invalide.\n");
+        }
+
+        if (modifie)
+            sauvegarder(donnees);
+        if (choix != 0)
+            attendreEntree(NULL);
+    } while (choix != 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Espace gerant : sous-menu Comptes                                   */
+/* ------------------------------------------------------------------ */
+static void menuComptes(Donnees *donnees, const Utilisateur *connecte)
 {
     int choix;
 
     do
     {
-        afficherTitre("ESPACE GERANT");
-        printf("Connecte : %s (%s)\n\n", connecte->identifiant, libelleRole(connecte->role));
+        afficherTitre("COMPTES UTILISATEURS");
         printf("  1. Creer un compte vendeur\n");
         printf("  2. Voir les comptes\n");
-        printf("  0. Se deconnecter\n\n");
-        printf("(Produits, stock, ventes... seront ajoutes ici)\n\n");
+        printf("  0. Retour\n\n");
 
-        if (saisirEntier("Votre choix : ", &choix) != 1)
-            choix = -1;
+        choix = lireChoixMenu();
 
         switch (choix)
         {
@@ -357,26 +429,295 @@ static void menuGerant(Donnees *donnees, Utilisateur *connecte)
     } while (choix != 0);
 }
 
-static void menuVendeur(Donnees *donnees, Utilisateur *connecte)
+/* ------------------------------------------------------------------ */
+/* Espace gerant : accueil                                             */
+/* ------------------------------------------------------------------ */
+
+/* Petit tableau de bord affiche en haut de l'accueil */
+static void afficherApercu(const Donnees *donnees)
+{
+    int i, nbGerants = 0, nbVendeurs = 0, stockBas;
+
+    for (i = 0; i < donnees->nbUtilisateurs; i++)
+    {
+        const Utilisateur *u = &donnees->utilisateurs[i];
+
+        if (u->actif)
+        {
+            if (u->role == ROLE_GERANT)
+                nbGerants++;
+            else
+                nbVendeurs++;
+        }
+    }
+    stockBas = produitsCompterStockBas(donnees);
+
+    printf("--------- Apercu de la boutique ---------\n");
+    printf("  Produits actifs       : %d\n", produitsCompterActifs(donnees));
+    printf("  Produits en stock bas : %d%s\n", stockBas,
+           stockBas > 0 ? "   <- a reapprovisionner" : "");
+    printf("  Comptes actifs        : %d gerant(s), %d vendeur(s)\n", nbGerants, nbVendeurs);
+    printf("------------------------------------------\n\n");
+}
+
+static void menuGerant(Donnees *donnees, Utilisateur *connecte)
 {
     int choix;
 
-    (void)donnees;      /* utilise plus tard par les modules de vente */
+    do
+    {
+        afficherTitre("ESPACE GERANT");
+        printf("Connecte : %s (%s)\n\n", connecte->identifiant, libelleRole(connecte->role));
+        afficherApercu(donnees);
+        printf("  1. Produits\n");
+        printf("  2. Stock (bientot)\n");
+        printf("  3. Previsions et reapprovisionnement (bientot)\n");
+        printf("  4. Statistiques et rapports (bientot)\n");
+        printf("  5. Comptes utilisateurs\n");
+        printf("  6. Administration (bientot)\n");
+        printf("  0. Se deconnecter\n\n");
+
+        choix = lireChoixMenu();
+
+        switch (choix)
+        {
+            case 1:
+                menuProduits(donnees);
+                break;
+            case 2:
+                moduleBientot("STOCK");
+                break;
+            case 3:
+                moduleBientot("PREVISIONS ET REAPPROVISIONNEMENT");
+                break;
+            case 4:
+                moduleBientot("STATISTIQUES ET RAPPORTS");
+                break;
+            case 5:
+                menuComptes(donnees, connecte);
+                break;
+            case 6:
+                moduleBientot("ADMINISTRATION");
+                break;
+            case 0:
+                break;
+            default:
+                printf("Choix invalide.\n");
+                attendreEntree(NULL);
+        }
+    } while (choix != 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Espace vendeur                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Consultation des produits : le vendeur ne voit pas les prix d'achat */
+static void menuProduitsVendeur(const Donnees *donnees)
+{
+    int choix;
+
+    do
+    {
+        afficherTitre("PRODUITS (CONSULTATION)");
+        printf("  1. Rechercher un produit\n");
+        printf("  2. Afficher les produits actifs\n");
+        printf("  0. Retour\n\n");
+
+        choix = lireChoixMenu();
+
+        if (choix == 1 || choix == 2)
+            effacerEcran();
+
+        switch (choix)
+        {
+            case 1:
+                produitsRechercher(donnees, 0);
+                break;
+            case 2:
+                produitsAfficherListe(donnees, 0);
+                break;
+            case 0:
+                break;
+            default:
+                printf("Choix invalide.\n");
+        }
+        if (choix != 0)
+            attendreEntree(NULL);
+    } while (choix != 0);
+}
+
+/* Consultation du stock (lecture seule) */
+static void menuStockVendeur(const Donnees *donnees)
+{
+    int choix;
+
+    do
+    {
+        afficherTitre("STOCK (CONSULTATION)");
+        printf("  1. Voir le stock de tous les produits\n");
+        printf("  2. Voir seulement les produits en stock bas\n");
+        printf("  0. Retour\n\n");
+
+        choix = lireChoixMenu();
+
+        if (choix == 1 || choix == 2)
+            effacerEcran();
+
+        switch (choix)
+        {
+            case 1:
+                produitsAfficherStock(donnees, 0);
+                break;
+            case 2:
+                produitsAfficherStock(donnees, 1);
+                break;
+            case 0:
+                break;
+            default:
+                printf("Choix invalide.\n");
+        }
+        if (choix != 0)
+            attendreEntree(NULL);
+    } while (choix != 0);
+}
+
+/* Changement du mot de passe de l'utilisateur connecte */
+static void ecranChangerMotDePasse(Donnees *donnees, const Utilisateur *connecte)
+{
+    char actuel[TAILLE_MOT_DE_PASSE];
+    char nouveau[TAILLE_MOT_DE_PASSE];
+    int essais, code, verifie = 0;
+
+    afficherTitre("CHANGER MON MOT DE PASSE");
+    printf("Compte : %s\n\n", connecte->identifiant);
+
+    /* Etape 1 : mot de passe actuel */
+    for (essais = 1; essais <= NB_ESSAIS_MAX && !verifie; essais++)
+    {
+        if (saisirMotDePasse("Mot de passe actuel (TAB = voir/masquer) : ",
+                             actuel, (int)sizeof(actuel)) < 0)
+            return;
+        if (verifierMotDePasse(donnees, connecte, actuel) == AUTH_OK)
+        {
+            verifie = 1;
+        }
+        else
+        {
+            printf("%s\n", messageErreurAuth(AUTH_ERR_MDP_ACTUEL));
+            if (essais < NB_ESSAIS_MAX)
+                printf("Il vous reste %d essai(s).\n\n", NB_ESSAIS_MAX - essais);
+        }
+    }
+    if (!verifie)
+    {
+        printf("\nTrop d'essais. Le mot de passe n'a pas ete modifie.\n");
+        attendreEntree(NULL);
+        return;
+    }
+
+    /* Etape 2 : nouveau mot de passe */
+    printf("\nChoisissez votre nouveau mot de passe.\n\n");
+    for (essais = 1; essais <= NB_ESSAIS_MAX; essais++)
+    {
+        if (!saisirMotDePasseConfirme(nouveau, (int)sizeof(nouveau)))
+            continue;
+
+        code = changerMotDePasse(donnees, connecte, actuel, nouveau);
+        if (code == AUTH_OK)
+        {
+            printf("\nMot de passe modifie avec succes.\n");
+            printf("Votre code de recuperation reste inchange.\n");
+            sauvegarder(donnees);
+            attendreEntree(NULL);
+            return;
+        }
+        printf("%s\n", messageErreurAuth(code));
+    }
+
+    printf("Trop d'essais. Le mot de passe n'a pas ete modifie.\n");
+    attendreEntree(NULL);
+}
+
+static void menuMonCompte(Donnees *donnees, const Utilisateur *connecte)
+{
+    int choix;
+
+    do
+    {
+        afficherTitre("MON COMPTE");
+        printf("  Identifiant : %s\n", connecte->identifiant);
+        printf("  Profil      : %s\n\n", libelleRole(connecte->role));
+        printf("  1. Changer mon mot de passe\n");
+        printf("  0. Retour\n\n");
+
+        choix = lireChoixMenu();
+
+        switch (choix)
+        {
+            case 1:
+                ecranChangerMotDePasse(donnees, connecte);
+                break;
+            case 0:
+                break;
+            default:
+                printf("Choix invalide.\n");
+                attendreEntree(NULL);
+        }
+    } while (choix != 0);
+}
+
+static void afficherApercuVendeur(const Donnees *donnees)
+{
+    int stockBas = produitsCompterStockBas(donnees);
+
+    printf("--------- Apercu de la boutique ---------\n");
+    printf("  Produits actifs       : %d\n", produitsCompterActifs(donnees));
+    printf("  Produits en stock bas : %d%s\n", stockBas,
+           stockBas > 0 ? "   <- a signaler au gerant" : "");
+    printf("------------------------------------------\n\n");
+}
+
+static void menuVendeur(Donnees *donnees, Utilisateur *connecte)
+{
+    int choix;
 
     do
     {
         afficherTitre("ESPACE VENDEUR");
         printf("Connecte : %s (%s)\n\n", connecte->identifiant, libelleRole(connecte->role));
+        afficherApercuVendeur(donnees);
+        printf("  1. Nouvelle vente (bientot)\n");
+        printf("  2. Produits (consultation)\n");
+        printf("  3. Stock (consultation)\n");
+        printf("  4. Clients et credit (bientot)\n");
+        printf("  5. Mon compte\n");
         printf("  0. Se deconnecter\n\n");
-        printf("(Les fonctions de vente seront ajoutees ici)\n\n");
 
-        if (saisirEntier("Votre choix : ", &choix) != 1)
-            choix = -1;
+        choix = lireChoixMenu();
 
-        if (choix != 0)
+        switch (choix)
         {
-            printf("Choix invalide.\n");
-            attendreEntree(NULL);
+            case 1:
+                moduleBientot("NOUVELLE VENTE");
+                break;
+            case 2:
+                menuProduitsVendeur(donnees);
+                break;
+            case 3:
+                menuStockVendeur(donnees);
+                break;
+            case 4:
+                moduleBientot("CLIENTS ET CREDIT");
+                break;
+            case 5:
+                menuMonCompte(donnees, connecte);
+                break;
+            case 0:
+                break;
+            default:
+                printf("Choix invalide.\n");
+                attendreEntree(NULL);
         }
     } while (choix != 0);
 }

@@ -1,12 +1,12 @@
 # depslib dependency file v1.0
-1798482114 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.c
+1798567671 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.c
 	<stdlib.h>
 	<string.h>
 	"authentification.h"
 	"hachage.h"
 	"identifiants.h"
 
-1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.h
+1798567733 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\authentification.h
 	"types.h"
 
 1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\types.h
@@ -64,7 +64,7 @@
 1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\identifiants.h
 	"types.h"
 
-1798482114 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\interface.c
+1798567365 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\interface.c
 	<stdio.h>
 	<string.h>
 	"interface.h"
@@ -72,7 +72,20 @@
 	"identifiants.h"
 	"console.h"
 	"fichiers.h"
+	"produits.h"
 
 1798482114 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\interface.h
 	"types.h"
+
+1798570554 c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\produits.h
+	"types.h"
+
+1798569875 source:c:\users\maeva\desktop\projet info ing2\stockfacile\stockfacile\produits.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<ctype.h>
+	<errno.h>
+	"produits.h"
+	"console.h"
 

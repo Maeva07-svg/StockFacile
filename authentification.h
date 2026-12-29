@@ -26,6 +26,8 @@
 #define AUTH_ERR_MEMOIRE            10
 #define AUTH_ERR_IDENTIFIANT_FORMAT 11  /* ne respecte pas le format GER-... / VEN-... */
 #define AUTH_ERR_RECUPERATION       12  /* identifiant ou code de recuperation incorrect */
+#define AUTH_ERR_MDP_ACTUEL         13  /* le mot de passe actuel est incorrect */
+#define AUTH_ERR_MDP_IDENTIQUE      14  /* le nouveau mot de passe est le meme que l'ancien */
 
 /* Longueurs du mot de passe (le '\0' final est compris dans la taille) */
 #define MDP_LONGUEUR_MIN             4
@@ -80,6 +82,22 @@ int verifierCodeRecuperation(const Donnees *donnees, const char *identifiant,
 int reinitialiserMotDePasse(Donnees *donnees, const char *identifiant,
                             const char *codeRecuperation,
                             const char *nouveauMotDePasse, char *nouveauCode);
+
+/*
+ * Verifie le mot de passe de l'utilisateur connecte (avant un changement).
+ * Retourne AUTH_OK ou AUTH_ERR_MDP_ACTUEL.
+ */
+int verifierMotDePasse(const Donnees *donnees, const Utilisateur *utilisateur,
+                       const char *motDePasse);
+
+/*
+ * Change le mot de passe de l'utilisateur connecte : il faut donner son
+ * mot de passe actuel. Le code de recuperation ne change pas.
+ * Retourne AUTH_OK ou AUTH_ERR_MDP_ACTUEL, AUTH_ERR_MDP_TROP_COURT,
+ * AUTH_ERR_MDP_TROP_LONG, AUTH_ERR_MDP_IDENTIQUE.
+ */
+int changerMotDePasse(Donnees *donnees, const Utilisateur *utilisateur,
+                      const char *ancienMotDePasse, const char *nouveauMotDePasse);
 
 /* Deconnexion : remet l'utilisateur connecte a zero. */
 void deconnexion(Utilisateur *utilisateurConnecte);

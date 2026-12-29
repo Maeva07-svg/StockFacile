@@ -1,0 +1,352 @@
+=================================================================
+  STOCKFACILE - EXEMPLES DE PRODUITS POUR LES TESTS
+=================================================================
+
+Ce fichier contient 20 produits d'une boutique de quartier, prets a
+etre saisis dans l'application. Les prix sont en FCFA et sont
+FICTIFS (juste pour tester).
+
+COMMENT S'EN SERVIR
+  1. Lancez StockFacile et connectez-vous en tant que gerant.
+  2. Menu 1 (Produits), puis 1 (Ajouter un produit).
+  3. Tapez les valeurs d'un produit dans l'ordre des questions,
+     en copiant la ligne correspondante de la section 2.
+  4. Si le catalogue est vide au depart, les identifiants seront
+     1 a 20, dans l'ordre de ce fichier.
+
+Les textes sont ecrits sans accents, comme dans l'application.
+
+-----------------------------------------------------------------
+1. ORDRE DES QUESTIONS POSEES PAR L'APPLICATION
+-----------------------------------------------------------------
+   1. Nom
+   2. Categorie
+   3. Fournisseur
+   4. Prix d'achat d'une unite (FCFA)
+   5. Prix de vente au detail, par unite (FCFA)
+   6. Nombre d'unites par lot (1 si pas de vente en gros)
+   7. Prix de vente du lot (FCFA)
+   8. Quantite initiale (unites)
+   9. Seuil d'alerte (unites)
+  10. Date de peremption (JJ/MM/AAAA, vide si aucune)
+
+Regles : le prix detail doit etre au moins egal au prix d'achat ;
+le prix du lot doit etre au moins egal a : prix d'achat x unites par lot.
+Pour un produit sans vente en gros : 1 unite par lot, et prix du lot
+= prix detail.
+
+-----------------------------------------------------------------
+2. LES PRODUITS (une ligne = les 10 valeurs, dans l'ordre)
+-----------------------------------------------------------------
+Format : Nom | Categorie | Fournisseur | Achat | Detail | Unites/lot |
+         Prix du lot | Quantite | Seuil | Date de peremption
+
+ 1. Eau minerale 1,5L | Boissons | Depot Central | 250 | 400 | 6 | 2200 | 120 | 30 | 20/09/2027
+ 2. Coca-Cola 50cl | Boissons | Depot Central | 275 | 400 | 12 | 3800 | 96 | 24 | 15/08/2027
+ 3. Jus ananas 33cl | Boissons | Depot Central | 180 | 300 | 24 | 5000 | 10 | 24 | 30/03/2027
+ 4. Biere 65cl | Boissons | Grossiste du Marche | 450 | 650 | 12 | 7400 | 48 | 12 | 10/11/2027
+ 5. Lait en poudre 400g | Alimentaire | Grossiste du Marche | 1900 | 2500 | 12 | 28000 | 30 | 10 | 05/06/2027
+ 6. Riz 1kg | Alimentaire | Grossiste du Marche | 600 | 800 | 25 | 17000 | 200 | 50 | (vide)
+ 7. Huile de palme 1L | Alimentaire | Grossiste du Marche | 1000 | 1300 | 12 | 14500 | 60 | 15 | 12/12/2027
+ 8. Sucre 1kg | Alimentaire | Grossiste du Marche | 700 | 900 | 10 | 8500 | 8 | 20 | (vide)
+ 9. Spaghetti 500g | Alimentaire | Depot Central | 350 | 500 | 20 | 8000 | 150 | 40 | 14/02/2028
+10. Concentre de tomate 70g | Alimentaire | Depot Central | 120 | 200 | 50 | 7000 | 240 | 60 | 01/10/2027
+11. Sardines 125g | Alimentaire | Depot Central | 400 | 550 | 50 | 24000 | 100 | 30 | 25/05/2028
+12. Pain de mie | Alimentaire | Boulangerie Locale | 700 | 900 | 1 | 900 | 15 | 5 | 03/01/2027
+13. Yaourt nature 100g | Alimentaire | Boulangerie Locale | 150 | 250 | 12 | 2600 | 6 | 10 | 15/12/2026
+14. Savon de toilette 125g | Hygiene | Depot Hygiene Plus | 250 | 350 | 24 | 7500 | 80 | 20 | 20/10/2028
+15. Dentifrice 75ml | Hygiene | Depot Hygiene Plus | 700 | 1000 | 12 | 10500 | 40 | 10 | 01/07/2028
+16. Papier toilette x4 | Hygiene | Depot Hygiene Plus | 800 | 1100 | 12 | 11500 | 36 | 12 | (vide)
+17. Lessive poudre 500g | Entretien | Depot Hygiene Plus | 900 | 1200 | 20 | 21000 | 55 | 15 | (vide)
+18. Eau de Javel 1L | Entretien | Depot Hygiene Plus | 500 | 750 | 12 | 7500 | 10 | 10 | (vide)
+19. Cahier 100 pages | Papeterie | Librairie Centrale | 300 | 450 | 20 | 8000 | 70 | 20 | (vide)
+20. Piles AA (paire) | Divers | Librairie Centrale | 350 | 500 | 24 | 10000 | 18 | 20 | (vide)
+
+-----------------------------------------------------------------
+3. LES MEMES PRODUITS, UNE VALEUR PAR LIGNE (pour copier-coller)
+-----------------------------------------------------------------
+Chaque bloc donne les valeurs a taper, une par question.
+
+Produit 1
+  Eau minerale 1,5L
+  Boissons
+  Depot Central
+  250
+  400
+  6
+  2200
+  120
+  30
+  20/09/2027
+
+Produit 2
+  Coca-Cola 50cl
+  Boissons
+  Depot Central
+  275
+  400
+  12
+  3800
+  96
+  24
+  15/08/2027
+
+Produit 3
+  Jus ananas 33cl
+  Boissons
+  Depot Central
+  180
+  300
+  24
+  5000
+  10
+  24
+  30/03/2027
+
+Produit 4
+  Biere 65cl
+  Boissons
+  Grossiste du Marche
+  450
+  650
+  12
+  7400
+  48
+  12
+  10/11/2027
+
+Produit 5
+  Lait en poudre 400g
+  Alimentaire
+  Grossiste du Marche
+  1900
+  2500
+  12
+  28000
+  30
+  10
+  05/06/2027
+
+Produit 6
+  Riz 1kg
+  Alimentaire
+  Grossiste du Marche
+  600
+  800
+  25
+  17000
+  200
+  50
+  (Entree, sans rien taper)
+
+Produit 7
+  Huile de palme 1L
+  Alimentaire
+  Grossiste du Marche
+  1000
+  1300
+  12
+  14500
+  60
+  15
+  12/12/2027
+
+Produit 8
+  Sucre 1kg
+  Alimentaire
+  Grossiste du Marche
+  700
+  900
+  10
+  8500
+  8
+  20
+  (Entree, sans rien taper)
+
+Produit 9
+  Spaghetti 500g
+  Alimentaire
+  Depot Central
+  350
+  500
+  20
+  8000
+  150
+  40
+  14/02/2028
+
+Produit 10
+  Concentre de tomate 70g
+  Alimentaire
+  Depot Central
+  120
+  200
+  50
+  7000
+  240
+  60
+  01/10/2027
+
+Produit 11
+  Sardines 125g
+  Alimentaire
+  Depot Central
+  400
+  550
+  50
+  24000
+  100
+  30
+  25/05/2028
+
+Produit 12
+  Pain de mie
+  Alimentaire
+  Boulangerie Locale
+  700
+  900
+  1
+  900
+  15
+  5
+  03/01/2027
+
+Produit 13
+  Yaourt nature 100g
+  Alimentaire
+  Boulangerie Locale
+  150
+  250
+  12
+  2600
+  6
+  10
+  15/12/2026
+
+Produit 14
+  Savon de toilette 125g
+  Hygiene
+  Depot Hygiene Plus
+  250
+  350
+  24
+  7500
+  80
+  20
+  20/10/2028
+
+Produit 15
+  Dentifrice 75ml
+  Hygiene
+  Depot Hygiene Plus
+  700
+  1000
+  12
+  10500
+  40
+  10
+  01/07/2028
+
+Produit 16
+  Papier toilette x4
+  Hygiene
+  Depot Hygiene Plus
+  800
+  1100
+  12
+  11500
+  36
+  12
+  (Entree, sans rien taper)
+
+Produit 17
+  Lessive poudre 500g
+  Entretien
+  Depot Hygiene Plus
+  900
+  1200
+  20
+  21000
+  55
+  15
+  (Entree, sans rien taper)
+
+Produit 18
+  Eau de Javel 1L
+  Entretien
+  Depot Hygiene Plus
+  500
+  750
+  12
+  7500
+  10
+  10
+  (Entree, sans rien taper)
+
+Produit 19
+  Cahier 100 pages
+  Papeterie
+  Librairie Centrale
+  300
+  450
+  20
+  8000
+  70
+  20
+  (Entree, sans rien taper)
+
+Produit 20
+  Piles AA (paire)
+  Divers
+  Librairie Centrale
+  350
+  500
+  24
+  10000
+  18
+  20
+  (Entree, sans rien taper)
+
+-----------------------------------------------------------------
+4. CE QU'ON DOIT VOIR APRES AVOIR SAISI LES 20 PRODUITS
+-----------------------------------------------------------------
+Sur l'accueil du gerant (Apercu de la boutique) :
+  Produits actifs       : 20
+  Produits en stock bas : 5   (quantite <= seuil d'alerte)
+
+Les produits en stock bas sont :
+  - Jus ananas 33cl (quantite 10, seuil 24)
+  - Sucre 1kg (quantite 8, seuil 20)
+  - Yaourt nature 100g (quantite 6, seuil 10)
+  - Eau de Javel 1L (quantite 10, seuil 10)
+  - Piles AA (paire) (quantite 18, seuil 20)
+  (Eau de Javel : quantite = seuil, pour verifier que 'egal' compte.)
+
+Valeur du stock au prix d'achat : 613700 FCFA
+(utile plus tard pour verifier le module Statistiques)
+
+Dates a surveiller pour le futur module Peremption :
+  - Yaourt nature 100g : date DEJA DEPASSEE (15/12/2026)
+  - Pain de mie        : bientot perime (03/01/2027)
+  - Jus ananas 33cl    : 30/03/2027
+
+-----------------------------------------------------------------
+5. SAISIES A ESSAYER POUR VERIFIER LES REFUS
+-----------------------------------------------------------------
+Dans 'Ajouter un produit', avec l'eau minerale (achat 250, lot de 6) :
+  - Prix detail 200       -> refuse (inferieur au prix d'achat 250)
+  - Prix du lot 1000      -> refuse (minimum 1500 = 250 x 6)
+  - Nom 'eau minerale 1,5l' une 2e fois -> refuse (nom deja pris,
+                              meme en minuscules)
+  - Dates : 31/02/2027, 25/13/2027, 5/5/27, abc -> refusees
+  - Prix ou quantites : abc, -5, 0 (pour un prix) -> refuses
+
+Dans 'Modifier un produit' (Entree = garder la valeur) :
+  - Produit 1 : mettre le prix detail a 100 -> modification refusee,
+    rien n'est change.
+  - Produit 2 : taper '-' pour la date -> la date est supprimee.
+
+Dans 'Desactiver un produit' :
+  - Desactiver le produit 13 (Yaourt) : il disparait de la liste et
+    de la recherche, et l'apercu passe a 19 produits actifs.
+
