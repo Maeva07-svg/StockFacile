@@ -28,6 +28,7 @@
 #define AUTH_ERR_RECUPERATION       12  /* identifiant ou code de recuperation incorrect */
 #define AUTH_ERR_MDP_ACTUEL         13  /* le mot de passe actuel est incorrect */
 #define AUTH_ERR_MDP_IDENTIQUE      14  /* le nouveau mot de passe est le meme que l'ancien */
+#define AUTH_ERR_CIBLE_INVALIDE     15  /* le compte vise n'est pas un compte vendeur actif */
 
 /* Longueurs du mot de passe (le '\0' final est compris dans la taille) */
 #define MDP_LONGUEUR_MIN             4
@@ -98,6 +99,24 @@ int verifierMotDePasse(const Donnees *donnees, const Utilisateur *utilisateur,
  */
 int changerMotDePasse(Donnees *donnees, const Utilisateur *utilisateur,
                       const char *ancienMotDePasse, const char *nouveauMotDePasse);
+
+/*
+ * Reinitialisation du mot de passe d'un VENDEUR par le gerant (le vendeur
+ * a perdu son mot de passe ET son code de recuperation).
+ *  - gerant : le gerant connecte ; motDePasseGerant : SON mot de passe,
+ *    redemande pour confirmer cette action sensible ;
+ *  - identifiantCible : un compte vendeur actif ;
+ *  - nouveauMotDePasse : mot de passe provisoire ;
+ *  - nouveauCode (TAILLE_CODE_RECUPERATION caracteres) : un nouveau code de
+ *    recuperation est genere pour le vendeur ; l'ancien ne vaut plus rien.
+ * Retourne AUTH_OK ou AUTH_ERR_DROITS, AUTH_ERR_MDP_ACTUEL (mot de passe
+ * du gerant faux), AUTH_ERR_CIBLE_INVALIDE, AUTH_ERR_MDP_TROP_COURT,
+ * AUTH_ERR_MDP_TROP_LONG.
+ */
+int reinitialiserParGerant(Donnees *donnees, const Utilisateur *gerant,
+                           const char *motDePasseGerant,
+                           const char *identifiantCible,
+                           const char *nouveauMotDePasse, char *nouveauCode);
 
 /* Deconnexion : remet l'utilisateur connecte a zero. */
 void deconnexion(Utilisateur *utilisateurConnecte);

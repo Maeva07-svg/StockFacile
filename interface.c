@@ -341,6 +341,8 @@ static int lireChoixMenu(void)
     return choix;
 }
 
+static void ecranChangerMotDePasse(Donnees *donnees, const Utilisateur *connecte);
+
 /* ------------------------------------------------------------------ */
 /* Espace gerant : sous-menu Produits                                  */
 /* ------------------------------------------------------------------ */
@@ -397,6 +399,115 @@ static void menuProduits(Donnees *donnees)
 /* ------------------------------------------------------------------ */
 /* Espace gerant : sous-menu Comptes                                   */
 /* ------------------------------------------------------------------ */
+
+/*
+ * Le gerant choisit un vendeur et lui donne un mot de passe provisoire
+ * (cas d'un vendeur qui a perdu son mot de passe ET son code de recuperation).
+ */
+static void ecranReinitialiserVendeur(Donnees *donnees, const Utilisateur *connecte)
+{
+    char motDePasseGerant[TAILLE_MOT_DE_PASSE];
+    char provisoire[TAILLE_MOT_DE_PASSE];
+    char nouveauCode[TAILLE_CODE_RECUPERATION];
+    const char *cible = NULL;
+    int i, n = 0, choix, resultat, rang, essais, code, verifie = 0;
+
+    afficherTitre("REINITIALISER LE MOT DE PASSE D'UN VENDEUR");
+
+    /* Liste numerotee des vendeurs actifs */
+    for (i = 0; i < donnees->nbUtilisateurs; i++)
+    {
+        const Utilisateur *u = &donnees->utilisateurs[i];
+
+        if (u->actif && u->role == ROLE_VENDEUR)
+        {
+            n++;
+            printf("  %d. %s\n", n, u->identifiant);
+        }
+    }
+    if (n == 0)
+    {
+        printf("Aucun compte vendeur actif.\n");
+        attendreEntree(NULL);
+        return;
+    }
+    printf("  0. Annuler\n\n");
+
+    for (;;)
+    {
+        resultat = saisirEntier("Votre choix : ", &choix);
+        if (resultat < 0 || (resultat == 1 && choix == 0))
+            return;
+        if (resultat == 1 && choix >= 1 && choix <= n)
+            break;
+        printf("Choix invalide.\n");
+    }
+
+    rang = 0;
+    for (i = 0; i < donnees->nbUtilisateurs && cible == NULL; i++)
+    {
+        const Utilisateur *u = &donnees->utilisateurs[i];
+
+        if (u->actif && u->role == ROLE_VENDEUR && ++rang == choix)
+            cible = u->identifiant;
+    }
+
+    printf("\nCompte choisi : %s\n", cible);
+    printf("Pour confirmer, entrez VOTRE mot de passe de gerant.\n\n");
+
+    /* Confirmation par le mot de passe du gerant */
+    for (essais = 1; essais <= NB_ESSAIS_MAX && !verifie; essais++)
+    {
+        if (saisirMotDePasse("Votre mot de passe (TAB = voir/masquer) : ",
+                             motDePasseGerant, (int)sizeof(motDePasseGerant)) < 0)
+            return;
+        if (verifierMotDePasse(donnees, connecte, motDePasseGerant) == AUTH_OK)
+        {
+            verifie = 1;
+        }
+        else
+        {
+            printf("%s\n", messageErreurAuth(AUTH_ERR_MDP_ACTUEL));
+            if (essais < NB_ESSAIS_MAX)
+                printf("Il vous reste %d essai(s).\n\n", NB_ESSAIS_MAX - essais);
+        }
+    }
+    if (!verifie)
+    {
+        printf("\nTrop d'essais. Aucune modification.\n");
+        attendreEntree(NULL);
+        return;
+    }
+
+    /* Mot de passe provisoire */
+    printf("\nChoisissez un mot de passe PROVISOIRE pour %s.\n\n", cible);
+    for (essais = 1; essais <= NB_ESSAIS_MAX; essais++)
+    {
+        if (!saisirMotDePasseConfirme(provisoire, (int)sizeof(provisoire)))
+            continue;
+
+        code = reinitialiserParGerant(donnees, connecte, motDePasseGerant, cible,
+                                      provisoire, nouveauCode);
+        if (code == AUTH_OK)
+        {
+            printf("\nLe mot de passe de %s a ete reinitialise.\n", cible);
+            printf("Communiquez-lui le mot de passe provisoire et demandez-lui\n");
+            printf("de le changer (Mon compte). Un nouveau code de recuperation\n");
+            printf("a ete cree : il remplace l'ancien.\n");
+            afficherInformationsCompte(cible, nouveauCode);
+            sauvegarder(donnees);
+            attendreEntree(NULL);
+            return;
+        }
+        printf("%s\n", messageErreurAuth(code));
+        if (code != AUTH_ERR_MDP_TROP_COURT && code != AUTH_ERR_MDP_TROP_LONG)
+            break;      /* un nouvel essai ne corrigerait rien */
+    }
+
+    printf("Le mot de passe n'a pas ete modifie.\n");
+    attendreEntree(NULL);
+}
+
 static void menuComptes(Donnees *donnees, const Utilisateur *connecte)
 {
     int choix;
@@ -406,6 +517,8 @@ static void menuComptes(Donnees *donnees, const Utilisateur *connecte)
         afficherTitre("COMPTES UTILISATEURS");
         printf("  1. Creer un compte vendeur\n");
         printf("  2. Voir les comptes\n");
+        printf("  3. Reinitialiser le mot de passe d'un vendeur\n");
+        printf("  4. Changer mon mot de passe\n");
         printf("  0. Retour\n\n");
 
         choix = lireChoixMenu();
@@ -419,6 +532,12 @@ static void menuComptes(Donnees *donnees, const Utilisateur *connecte)
                 break;
             case 2:
                 afficherComptes(donnees);
+                break;
+            case 3:
+                ecranReinitialiserVendeur(donnees, connecte);
+                break;
+            case 4:
+                ecranChangerMotDePasse(donnees, connecte);
                 break;
             case 0:
                 break;

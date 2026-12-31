@@ -230,6 +230,48 @@ int changerMotDePasse(Donnees *donnees, const Utilisateur *utilisateur,
     return AUTH_OK;
 }
 
+/* Reinitialisation du mot de passe d'un vendeur par le gerant */
+int reinitialiserParGerant(Donnees *donnees, const Utilisateur *gerant,
+                           const char *motDePasseGerant,
+                           const char *identifiantCible,
+                           const char *nouveauMotDePasse, char *nouveauCode)
+{
+    const Utilisateur *g;
+    Utilisateur *cible;
+    size_t longueur;
+
+    /* 1. Le demandeur doit etre un gerant actif (verifie dans les donnees,
+     *    pas seulement dans la copie de session) */
+    if (gerant == NULL)
+        return AUTH_ERR_DROITS;
+    g = trouverCompteActif(donnees, gerant->identifiant);
+    if (g == NULL || g->role != ROLE_GERANT)
+        return AUTH_ERR_DROITS;
+
+    /* 2. Il confirme avec son propre mot de passe */
+    if (verifierMotDePasse(donnees, gerant, motDePasseGerant) != AUTH_OK)
+        return AUTH_ERR_MDP_ACTUEL;
+
+    /* 3. La cible doit etre un compte vendeur actif */
+    cible = trouverCompteActif(donnees, identifiantCible);
+    if (cible == NULL || cible->role != ROLE_VENDEUR)
+        return AUTH_ERR_CIBLE_INVALIDE;
+
+    /* 4. Le mot de passe provisoire */
+    longueur = strlen(nouveauMotDePasse);
+    if (longueur < MDP_LONGUEUR_MIN)
+        return AUTH_ERR_MDP_TROP_COURT;
+    if (longueur >= TAILLE_MOT_DE_PASSE)
+        return AUTH_ERR_MDP_TROP_LONG;
+
+    cible->hashMotDePasse = hacherMotDePasse(cible->identifiant, nouveauMotDePasse);
+
+    /* Nouveau code de recuperation pour le vendeur */
+    genererCodeRecuperation(nouveauCode);
+    cible->hashCodeRecuperation = empreinteCode(cible->identifiant, nouveauCode);
+    return AUTH_OK;
+}
+
 /* Deconnexion */
 void deconnexion(Utilisateur *utilisateurConnecte)
 {
@@ -287,6 +329,8 @@ const char *messageErreurAuth(int code)
             return "Le mot de passe actuel est incorrect.";
         case AUTH_ERR_MDP_IDENTIQUE:
             return "Le nouveau mot de passe doit etre different de l'ancien.";
+        case AUTH_ERR_CIBLE_INVALIDE:
+            return "Ce compte n'est pas un compte vendeur actif.";
         default:
             return "Erreur inconnue.";
     }
