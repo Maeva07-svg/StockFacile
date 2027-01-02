@@ -67,7 +67,7 @@ Format : Nom | Categorie | Fournisseur | Achat | Detail | Unites/lot |
 -----------------------------------------------------------------
 Chaque bloc donne les valeurs a taper, une par question.
 
-Produit 1
+Produit 1 *
   Eau minerale 1,5L
   Boissons
   Depot Central
@@ -79,7 +79,7 @@ Produit 1
   30
   20/09/2027
 
-Produit 2
+Produit 2 *
   Coca-Cola 50cl
   Boissons
   Depot Central
@@ -115,7 +115,7 @@ Produit 4
   12
   10/11/2027
 
-Produit 5
+Produit 5 *
   Lait en poudre 400g
   Alimentaire
   Grossiste du Marche
@@ -127,7 +127,7 @@ Produit 5
   10
   05/06/2027
 
-Produit 6
+Produit 6 *
   Riz 1kg
   Alimentaire
   Grossiste du Marche
@@ -151,7 +151,7 @@ Produit 7
   15
   12/12/2027
 
-Produit 8
+Produit 8 *
   Sucre 1kg
   Alimentaire
   Grossiste du Marche
@@ -235,7 +235,7 @@ Produit 14
   20
   20/10/2028
 
-Produit 15
+Produit 15 *
   Dentifrice 75ml
   Hygiene
   Depot Hygiene Plus
